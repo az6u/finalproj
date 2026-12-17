@@ -35,7 +35,7 @@ def filter_by_category(recipes, category):
     ]
 
 
-def create_recipe(name, category, servings, prep_time, cook_time, ingredients):
+def create_recipe(name, category, servings, prep_time, cook_time, ingredients, tags=None):
     """Build a new recipe dictionary after checking that the values make sense.
 
     Raises ValueError with a helpful message if something is wrong.
@@ -60,6 +60,13 @@ def create_recipe(name, category, servings, prep_time, cook_time, ingredients):
         if ingredient["quantity"] <= 0:
             raise ValueError("Ingredient quantity must be greater than 0.")
 
+    clean_tags = []
+    if tags is not None:
+        for tag in tags:
+            tag = clean_tag(tag)
+            if tag not in clean_tags:
+                clean_tags.append(tag)
+
     return {
         "name": name,
         "category": category,
@@ -67,6 +74,7 @@ def create_recipe(name, category, servings, prep_time, cook_time, ingredients):
         "prep_time": prep_time,
         "cook_time": cook_time,
         "ingredients": ingredients,
+        "tags": clean_tags,
     }
 
 
@@ -175,3 +183,62 @@ def save_meal_plan(filename, meal_plan):
     """Save the meal plan to a JSON file."""
     with open(filename, "w", encoding="utf-8") as file:
         json.dump(meal_plan, file, indent=2)
+
+
+# ---------------------------------------------------------------------------
+# Feature: Dietary tags
+# ---------------------------------------------------------------------------
+
+ALLOWED_TAGS = [
+    "vegetarian",
+    "vegan",
+    "gluten-free",
+    "dairy-free",
+    "high-protein",
+]
+
+
+def clean_tag(tag):
+    """Turn user input like ' Vegan ' into 'vegan' and make sure it is allowed.
+
+    Raises ValueError if the tag is not in ALLOWED_TAGS.
+    """
+    tag = tag.strip().lower()
+    if tag not in ALLOWED_TAGS:
+        raise ValueError(
+            f"'{tag}' is not a valid tag. Choose from: {', '.join(ALLOWED_TAGS)}."
+        )
+    return tag
+
+
+def get_tags(recipe):
+    """Return the recipe's list of tags (an empty list if it has none)."""
+    return recipe.get("tags", [])
+
+
+def add_tag_to_recipe(recipe, tag):
+    """Add a dietary tag to a recipe. Raises ValueError if the tag is invalid or already there."""
+    tag = clean_tag(tag)
+    tags = get_tags(recipe)
+    if tag in tags:
+        raise ValueError(f"'{recipe['name']}' is already tagged '{tag}'.")
+    tags.append(tag)
+    recipe["tags"] = tags
+    return recipe
+
+
+def remove_tag_from_recipe(recipe, tag):
+    """Remove a dietary tag from a recipe. Raises ValueError if the recipe does not have it."""
+    tag = clean_tag(tag)
+    tags = get_tags(recipe)
+    if tag not in tags:
+        raise ValueError(f"'{recipe['name']}' is not tagged '{tag}'.")
+    tags.remove(tag)
+    recipe["tags"] = tags
+    return recipe
+
+
+def filter_by_tag(recipes, tag):
+    """Return the recipes that have the given dietary tag."""
+    tag = clean_tag(tag)
+    return [recipe for recipe in recipes if tag in get_tags(recipe)]

@@ -26,6 +26,9 @@
         "quantity": 1,
         "unit": "cup"
       }
+    ],
+    "tags": [
+      "high-protein"
     ]
   },
   {
@@ -55,6 +58,10 @@
         "quantity": 1,
         "unit": "cup"
       }
+    ],
+    "tags": [
+      "high-protein",
+      "gluten-free"
     ]
   },
   {
@@ -79,6 +86,9 @@
         "quantity": 0.25,
         "unit": "cup"
       }
+    ],
+    "tags": [
+      "vegetarian"
     ]
   },
   {
@@ -103,6 +113,11 @@
         "quantity": 1,
         "unit": "cup"
       }
+    ],
+    "tags": [
+      "vegetarian",
+      "gluten-free",
+      "high-protein"
     ]
   },
   {
@@ -132,6 +147,9 @@
         "quantity": 0.25,
         "unit": "cup"
       }
+    ],
+    "tags": [
+      "high-protein"
     ]
   },
   {
@@ -161,6 +179,9 @@
         "quantity": 0.5,
         "unit": "cup"
       }
+    ],
+    "tags": [
+      "vegetarian"
     ]
   },
   {
@@ -190,6 +211,9 @@
         "quantity": 1,
         "unit": "cup"
       }
+    ],
+    "tags": [
+      "vegetarian"
     ]
   },
   {
@@ -219,6 +243,9 @@
         "quantity": 0.5,
         "unit": "cup"
       }
+    ],
+    "tags": [
+      "vegetarian"
     ]
   },
   {
@@ -248,6 +275,10 @@
         "quantity": 3,
         "unit": "cloves"
       }
+    ],
+    "tags": [
+      "high-protein",
+      "dairy-free"
     ]
   },
   {
@@ -272,6 +303,10 @@
         "quantity": 0.5,
         "unit": "cup"
       }
+    ],
+    "tags": [
+      "vegetarian",
+      "gluten-free"
     ]
   }
 ]
