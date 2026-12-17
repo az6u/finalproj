@@ -242,3 +242,42 @@ def filter_by_tag(recipes, tag):
     """Return the recipes that have the given dietary tag."""
     tag = clean_tag(tag)
     return [recipe for recipe in recipes if tag in get_tags(recipe)]
+
+
+# ---------------------------------------------------------------------------
+# Feature: Grocery list from the meal plan
+# ---------------------------------------------------------------------------
+
+
+def build_grocery_list(meal_plan, recipes):
+    """Combine the ingredients of every recipe in the meal plan into one list.
+
+    Ingredients with the same name and unit are added together, so two
+    recipes that each need 1 cup of rice become 2 cups of rice.
+    Returns a list of {"name", "quantity", "unit"} dictionaries sorted by name.
+    """
+    totals = {}
+    for day in DAYS_OF_WEEK:
+        for recipe_name in meal_plan.get(day, []):
+            recipe = find_recipe_by_name(recipes, recipe_name)
+            if recipe is None:
+                continue  # the recipe was removed, so skip it
+            for ingredient in recipe["ingredients"]:
+                key = (ingredient["name"].lower(), ingredient["unit"].lower())
+                if key in totals:
+                    totals[key] += ingredient["quantity"]
+                else:
+                    totals[key] = ingredient["quantity"]
+
+    grocery_list = []
+    for (name, unit), quantity in sorted(totals.items()):
+        grocery_list.append({"name": name, "quantity": quantity, "unit": unit})
+    return grocery_list
+
+
+def format_quantity(quantity):
+    """Show 2.0 as '2' and 1.25 as '1.25' so the list is easy to read."""
+    quantity = round(quantity, 2)
+    if quantity == int(quantity):
+        return str(int(quantity))
+    return str(quantity)

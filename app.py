@@ -6,10 +6,12 @@ from recipe_utils import (
     add_meal_to_plan,
     add_recipe,
     add_tag_to_recipe,
+    build_grocery_list,
     create_recipe,
     filter_by_category,
     filter_by_tag,
     find_recipe_by_name,
+    format_quantity,
     get_tags,
     load_config,
     load_meal_plan,
@@ -201,6 +203,18 @@ def remove_meal_from_input(meal_plan, meal_plan_file):
     print("Meal removed from your plan.")
 
 
+def show_grocery_list(meal_plan, recipes):
+    """Print a combined shopping list for everything in the meal plan."""
+    grocery_list = build_grocery_list(meal_plan, recipes)
+    print("\nGrocery List")
+    print("------------")
+    if not grocery_list:
+        print("Your meal plan is empty. Add some recipes to it first.")
+        return
+    for item in grocery_list:
+        print(f"[ ] {format_quantity(item['quantity'])} {item['unit']} {item['name']}")
+
+
 def main():
     """Run the starter Recipe & Meal Planner."""
     config = load_config("config.json")
@@ -221,7 +235,8 @@ def main():
         print("8. View weekly meal plan")
         print("9. Add a recipe to the meal plan")
         print("10. Remove a recipe from the meal plan")
-        print("11. Exit")
+        print("11. Build grocery list from meal plan")
+        print("12. Exit")
 
         choice = input("\nChoose an option: ").strip()
 
@@ -248,10 +263,12 @@ def main():
         elif choice == "10":
             remove_meal_from_input(meal_plan, meal_plan_file)
         elif choice == "11":
+            show_grocery_list(meal_plan, recipes)
+        elif choice == "12":
             print("Goodbye!")
             break
         else:
-            print("Invalid option. Please choose 1-11.")
+            print("Invalid option. Please choose 1-12.")
 
 
 if __name__ == "__main__":
